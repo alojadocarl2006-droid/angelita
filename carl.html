@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cartas de Amor para Angelita</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:"Playfair Display",serif;
+    cursor:pointer;
+    color:#3b2f2f;
+}
+
+/* 🌄 BACKGROUND */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url("4.jpg") center/cover;
+    animation:zoom 30s infinite alternate;
+    z-index:-5;
+}
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+/* 🕯️ LIGHT */
+#candle{
+    position:fixed;
+    width:320px;
+    height:320px;
+    background:radial-gradient(circle,
+        rgba(255,200,120,0.35),
+        rgba(0,0,0,0) 70%);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:5;
+}
+
+/* 🌑 DARK */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,
+        rgba(0,0,0,0) 35%,
+        rgba(0,0,0,0.8));
+    z-index:-1;
+}
+
+/* 💌 INTRO */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(15,10,8,0.96);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    color:#f5deb3;
+}
+
+/* 📜 BOOK (PORTRAIT) */
+.book{
+    width:600px;
+    height:820px;
+    margin:20px auto;
+    display:none;
+    position:relative;
+    perspective:2000px;
+}
+
+/* 📄 PAGE (FIXED SPACING) */
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(245,222,179,0.97);
+    border:10px solid #4a2f1d;
+
+    padding:70px 60px; /* 🔥 compact */
+    box-sizing:border-box;
+
+    transform-origin:left;
+    transition:0.9s;
+
+    opacity:0;
+    pointer-events:none;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.page.flipped{
+    transform:rotateY(-180deg);
+    opacity:0;
+}
+
+/* TEXT */
+h1{
+    text-align:center;
+    font-family:"Great Vibes",cursive;
+    font-size:44px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.8; /* 🔥 compact spacing */
+    white-space:pre-line;
+}
+
+/* typing */
+.cursor::after{
+    content:"|";
+    animation:blink 0.8s infinite;
+}
+@keyframes blink{
+    50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div id="candle"></div>
+
+<!-- 🎵 BGM -->
+<audio id="bgm" loop>
+    <source src="bgm.mp3" type="audio/mp3">
+</audio>
+
+<!-- 💌 INTRO -->
+<div id="intro">
+    <h2>May Liham para kay Angelita...</h2>
+    <div onclick="openLetter()" style="width:200px;height:120px;background:#f5deb3;border:3px solid #5a3e2b;"></div>
+    <p>Click to open</p>
+</div>
+
+<!-- 📜 BOOK -->
+<div class="book">
+
+<div class="page" id="page1">
+<h1>Para kay Angelita</h1>
+<p id="text1"></p>
+</div>
+
+<div class="page" id="page2">
+<h1>Unti-unti</h1>
+<p id="text2"></p>
+</div>
+
+<div class="page" id="page3">
+<h1>Kung Papayagan Mo</h1>
+<p id="text3"></p>
+</div>
+
+</div>
+
+<script>
+let current=1,total=3;
+
+/* 🕯️ light follow */
+document.addEventListener("mousemove",e=>{
+candle.style.left=e.clientX+"px";
+candle.style.top=e.clientY+"px";
+});
+
+/* 🎵 bgm */
+document.addEventListener("click",()=>{
+let m=bgm;
+m.volume=0.35;
+m.play().catch(()=>{});
+},{once:true});
+
+/* 💌 open */
+function openLetter(){
+intro.style.display="none";
+document.querySelector(".book").style.display="block";
+showPage(1);
+}
+
+/* typing */
+function typeWriter(text,id){
+let i=0,el=document.getElementById(id);
+el.innerHTML="";
+el.classList.add("cursor");
+
+(function t(){
+if(i<text.length){
+el.innerHTML+=text[i++];
+setTimeout(t,25);
+}else el.classList.remove("cursor");
+})();
+}
+
+/* 📖 pages */
+function showPage(n){
+for(let i=1;i<=total;i++){
+let p=document.getElementById("page"+i);
+if(i<n)p.classList.add("flipped");
+else if(i===n){
+p.classList.remove("flipped");
+p.classList.add("active");
+}else p.classList.remove("active","flipped");
+}
+current=n;
+
+if(n===1){
+typeWriter(
+`Angelita...
+
+Hindi ko alam kung paano ko ito sisimulan,
+pero gusto ko lang maging totoo sa’yo.
+
+Napapansin kita sa simpleng paraan,
+at doon ko narealize na gusto kitang mas makilala pa.
+
+Walang pressure, gusto ko lang magsimula.`,
+"text1");
+}
+
+if(n===2){
+typeWriter(
+`Habang tumatagal...
+
+Unti-unti kitang naiintindihan kahit sa maliliit na bagay.
+Hindi ko gustong madaliin kung ano man ito.
+
+Mas gusto ko yung natural lang,
+yung dahan-dahan pero totoo.
+
+Kasi para sa’kin, mas mahalaga yung genuine.`,
+"text2");
+}
+
+if(n===3){
+typeWriter(
+`Kung papayagan mo...
+
+Gusto kitang ipursue pero hindi kita ipre-pressure.
+Hindi ko kailangan ng sagot agad.
+
+Gusto ko lang ng chance na makilala ka pa,
+at kung saan man tayo dalhin nito, tatanggapin ko.
+
+— Carlito`,
+"text3");
+}
+}
+
+/* click nav */
+document.addEventListener("click",e=>{
+if(intro.style.display!=="none")return;
+
+if(e.clientX<innerWidth/2 && current>1)showPage(current-1);
+else if(e.clientX>innerWidth/2 && current<total)showPage(current+1);
+});
+</script>
+
+</body>
+</html>
